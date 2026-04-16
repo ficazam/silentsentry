@@ -90,11 +90,11 @@ export class FirestoreStorage {
       const data = d.data() as any;
       return {
         targetId: data.targetId,
-        timestamp: data.ts?.toDate?.() ?? new Date(data.ts),
+        timestamp: data.timestamp?.toDate?.() ?? new Date(data.timestamp),
         status: data.status,
         latencyMs: data.latencyMs,
         statusCode: data.statusCode ?? null,
-        error: data.error ?? null,
+        errorMessage: data.errorMessage ?? null,
         meta: data.meta ?? undefined,
       };
     });
